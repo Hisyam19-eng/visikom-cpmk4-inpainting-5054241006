@@ -1,0 +1,4 @@
+method,psnr_mask,ssim_mask,lpips_mask,psnr_full,ssim_full,lpips_full,time_s,device
+lama,17.3584,0.5039,0.3965,24.0302,0.8696,0.12,1.3515,"Darwin arm64 (8 CPU cores, PyTorch=cpu)"
+ns,14.5158,0.4333,0.7395,21.1875,0.8567,0.2152,0.0412,"Darwin arm64 (8 CPU cores, PyTorch=cpu)"
+telea,14.3515,0.4367,0.734,21.0233,0.8579,0.2126,0.0332,"Darwin arm64 (8 CPU cores, PyTorch=cpu)"

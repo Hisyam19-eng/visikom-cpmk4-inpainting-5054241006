@@ -18,6 +18,9 @@ weights/
 .vscode/
 .idea/
 
+# Live demo temporary output
+results/live_demo/
+
 # Materi kuliah & folder backup lama
 WhatsApp Unknown*/
 Tugas_CPMK4_Visi_Komputer.pdf

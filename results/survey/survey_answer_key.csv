@@ -1,0 +1,9 @@
+question,scene_id,mask_ratio_pct,Option A,Option B,Option C,image_file
+Soal 1,01_kursi_berlubang,25,telea,ns,lama,soal_01_01_kursi_berlubang_25pct.png
+Soal 2,02_lantai_vinyl,25,lama,ns,telea,soal_02_02_lantai_vinyl_25pct.png
+Soal 3,03_dinding_lukisan,40,ns,lama,telea,soal_03_03_dinding_lukisan_40pct.png
+Soal 4,06_gitar_akustik,25,telea,ns,lama,soal_04_06_gitar_akustik_25pct.png
+Soal 5,07_bola_keramik,25,ns,lama,telea,soal_05_07_bola_keramik_25pct.png
+Soal 6,08_keyboard_musik,40,telea,ns,lama,soal_06_08_keyboard_musik_40pct.png
+Soal 7,09_kalender_dinding,25,telea,ns,lama,soal_07_09_kalender_dinding_25pct.png
+Soal 8,10_bangku_kayu,40,ns,lama,telea,soal_08_10_bangku_kayu_40pct.png
