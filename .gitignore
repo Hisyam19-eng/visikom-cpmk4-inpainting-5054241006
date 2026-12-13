@@ -1,0 +1,25 @@
+# Python & Virtual Environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Pretrained Model Weights (jangan di-commit sesuai ketentuan tugas)
+weights/
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.safetensors
+
+# OS & Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Materi kuliah & folder backup lama
+WhatsApp Unknown*/
+Tugas_CPMK4_Visi_Komputer.pdf
+14 - *.pdf
+15 - *.pptx
