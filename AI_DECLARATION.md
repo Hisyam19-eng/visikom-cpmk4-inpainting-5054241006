@@ -17,7 +17,7 @@
 
 | Alat | Tujuan | Prompt Utama | Bagian dari AI | Yang Anda Ubah & Alasannya |
 |---|---|---|---|---|
-| Antigravity (Gemini) | Memahami spesifikasi tugas & membangun struktur repositori (`src/`, `run_all.py`, `demo.py`, `scripts/download_weights.py`) | *"tolong baca dulu pdf ini dan pahami tugasnya"*, *"GASS kerjainn"* | Kerangka modul `src/masks.py`, `src/inpainting.py`, `src/metrics.py`, `src/visualization.py`, `run_all.py`, `demo.py`, `tests/test_pipeline.py` | Memverifikasi kecocokan NRP (`5054241006` → `D3=0, D2=0, D1=6`), memindahkan ulang foto asli dari HP agar EXIF utuh, memeriksa skala hasil & metrik tiap metode, dan menguji CLI `demo.py` serta unit test. |
+| Antigravity (Gemini) | Memahami spesifikasi tugas & membangun struktur repositori (`src/`, `run_all.py`, `demo.py`, `demo_workflow.ipynb`, `scripts/download_weights.py`) serta merapikan ejaan tulisan hipotesis awal mahasiswa | *"tolong baca dulu pdf ini dan pahami tugasnya"*, *"GASS kerjainn"*, *"sempurnakan aja dong... kata kata nya"* | Kerangka modul `src/*.py`, `run_all.py`, `demo.py`, `demo_workflow.ipynb`, `tests/test_pipeline.py`, dan penyuntingan tata bahasa pada paragraf intuisi mahasiswa di `HIPOTESIS.md` | Memverifikasi kecocokan NRP (`5054241006`), memindahkan foto asli ber-EXIF utuh, menyusun gagasan hipotesis awal sendiri, serta menyisakan bagian Perbandingan Hipotesis vs. Hasil dan 3 Kasus Gagal untuk ditulis mandiri. |
 
 ---
 

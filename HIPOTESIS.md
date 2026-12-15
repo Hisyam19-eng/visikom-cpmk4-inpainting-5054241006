@@ -40,6 +40,14 @@ Sebaliknya, dari sisi **kecepatan eksekusi (waktu proses per citra)**, metode kl
 
 ---
 
+### Ringkasan Intuisi Awal Mahasiswa
+> *"Menurut dugaan awal saya, metode **LaMa** akan menghasilkan kualitas terbaik karena menggunakan pendekatan deep learning yang mampu mempelajari konteks citra untuk memprediksi bagian gambar yang hilang (serupa dengan konsep prediksi citra pada materi deep learning semester sebelumnya). Sementara itu, dua metode lainnya (**Telea** dan **Navier–Stokes**) hanya menggunakan perhitungan matematis klasik tanpa AI—bekerja layaknya seorang pelukis yang sekadar menyapu dan merambatkan warna lokal dari tepi area kosong ke bagian dalam."*
+
+---
+
 ## 4. Perbandingan dengan Hasil *(Diisi Mandiri Setelah Eksperimen)*
 
-> *Bagian ini sengaja dikosongkan sebelum eksperimen dijalankan dan akan diisi secara mandiri oleh mahasiswa setelah seluruh hasil kuantitatif dan kualitatif diperoleh (sesuai kebijakan tugas).*
+> *Bagian ini diisi mandiri oleh mahasiswa setelah seluruh hasil kuantitatif, ablation study, dan survei responden diperoleh (sesuai kebijakan Slide 16):*
+> * Apakah prediksi awal bahwa LaMa unggul kualitas terbukti pada metrik `PSNR`, `SSIM`, dan `LPIPS`? ...
+> * Bagaimana perbandingan kecepatan eksekusi antara LaMa (`50.98M` parameter) vs. metode klasik (`Telea` & `Navier–Stokes`)? ...
+> * Pada kasus apa prediksi awal meleset atau LaMa juga mengalami kegagalan? ...
