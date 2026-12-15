@@ -4,7 +4,12 @@ Dokumen ini adalah ringkasan teknis alur kode Anda sendiri untuk persiapan **Liv
 
 ---
 
-## 1. Perintah Cepat Saat Live Demo
+## 1. Perintah Cepat Saat Live Demo (CLI & Notebook)
+
+### Opsi A — Notebook Interaktif (`demo_workflow.ipynb`, cocok untuk Video Demo & Inspeksi Visual)
+Buka [demo_workflow.ipynb](file:///Users/user/Documents/ITS%20SEMS5/VISIKOM/tugas%20akhir/demo_workflow.ipynb) dengan kernel `.venv` (`Python (.venv Visikom)`), lalu cukup ubah `IMAGE_PATH`, `MASK_PATH`, atau `RADIUS` di bagian atas dan jalankan selnya secara berurutan (*Run All*).
+
+### Opsi B — Argumen CLI (`demo.py`, wajib siap sesuai Slide 19)
 Jika dosen memberikan citra baru (`<img_path>`) dan mask baru (`<mask_path>`):
 
 ```bash

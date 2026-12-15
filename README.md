@@ -44,3 +44,6 @@ python run_all.py
 ```bash
 python demo.py --image path/ke/citra.jpg --mask path/ke/mask.png --method all --radius 5
 ```
+
+### Workflow Interaktif (Jupyter Notebook untuk Demo Visual)
+Buka `demo_workflow.ipynb` di VS Code / Jupyter menggunakan kernel `.venv` untuk menjalankan alur *input → proses → output* secara bertahap dengan pratinjau visual *inline*.

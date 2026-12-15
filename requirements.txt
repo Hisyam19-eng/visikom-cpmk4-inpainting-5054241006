@@ -9,3 +9,4 @@ torchvision>=0.17
 lpips>=0.1.4
 requests>=2.31
 tqdm>=4.66
+ipykernel>=6.0
