@@ -1,7 +1,7 @@
 """Web UI lokal ringan untuk Live Demo Inpainting (upload foto & mask baru).
 
 Jalankan:
-    python demo_web.py
+    python demo/demo_web.py
 Lalu buka http://127.0.0.1:7860 di browser.
 """
 
@@ -9,6 +9,7 @@ import argparse
 import base64
 import io
 import json
+import sys
 import time
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -17,6 +18,10 @@ from typing import Optional
 
 import numpy as np
 from PIL import Image, ImageOps
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 
 from src.inpainting import LamaInpainter, inpaint_ns, inpaint_telea
 from src.masks import generate_square_mask
@@ -190,7 +195,7 @@ class DemoServerState:
         self.lama = LamaInpainter(weights_path)
         self.lama_params_m = sum(p.numel() for p in self.lama.model.parameters()) / 1e6
         self.evaluator = InpaintingEvaluator(net="alex", device="cpu")
-        self.default_image = Path("data/raw/IMG_0590.JPG")
+        self.default_image = ROOT_DIR / "data/raw/IMG_0590.JPG"
 
 
 def make_handler(state: DemoServerState):
@@ -304,7 +309,7 @@ def make_handler(state: DemoServerState):
 def main() -> None:
     parser = argparse.ArgumentParser(description="Web UI Live Demo Inpainting")
     parser.add_argument("--port", type=int, default=7860)
-    parser.add_argument("--weights", type=Path, default=Path("weights/big-lama.pt"))
+    parser.add_argument("--weights", type=Path, default=ROOT_DIR / "weights/big-lama.pt")
     args = parser.parse_args()
 
     print("Memuat model LaMa & LPIPS...")

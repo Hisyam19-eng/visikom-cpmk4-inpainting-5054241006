@@ -6,32 +6,32 @@ Dokumen ini adalah ringkasan teknis alur kode Anda sendiri untuk persiapan **Liv
 
 ## 1. Perintah Cepat Saat Live Demo (CLI & Notebook)
 
-### Opsi A — Web UI Upload Lokal (`demo_web.py`, Paling Praktis untuk Upload Foto Baru)
+### Opsi A — Web UI Upload Lokal (`demo/demo_web.py`, Paling Praktis untuk Upload Foto Baru)
 Jalankan:
 ```bash
 source .venv/bin/activate
-python demo_web.py
+python demo/demo_web.py
 ```
 Buka `http://127.0.0.1:7860` di browser untuk langsung mengunggah foto & mask (atau pilih mask kotak otomatis 10%/25%/40%), geser slider `inpaintRadius`, dan lihat hasil ringkasnya.
 
-### Opsi B — Notebook Interaktif (`demo_workflow.ipynb`, cocok untuk Video Demo & Inspeksi Per Sel)
-Buka [demo_workflow.ipynb](file:///Users/user/Documents/ITS%20SEMS5/VISIKOM/tugas%20akhir/demo_workflow.ipynb) dengan kernel `.venv` (`Python (.venv Visikom)`), unggah foto lewat widget upload di Sel 1 (atau langsung jalankan pakai foto sampel), lalu jalankan sel demi sel.
+### Opsi B — Notebook Interaktif (`demo/demo_workflow.ipynb`, cocok untuk Video Demo & Inspeksi Per Sel)
+Buka [demo_workflow.ipynb](file:///Users/user/Documents/ITS%20SEMS5/VISIKOM/tugas%20akhir/demo/demo_workflow.ipynb) dengan kernel `.venv` (`Python (.venv Visikom)`), unggah foto lewat widget upload di Sel 1 (atau langsung jalankan pakai foto sampel), lalu jalankan sel demi sel.
 
-### Opsi C — Argumen CLI (`demo.py`, wajib siap sesuai Slide 19)
+### Opsi C — Argumen CLI (`demo/demo.py`, wajib siap sesuai Slide 19)
 Jika dosen memberikan citra baru (`<img_path>`) dan mask baru (`<mask_path>`):
 
 ```bash
 source .venv/bin/activate
-python demo.py --image <img_path> --mask <mask_path> --method all --radius 5
+python demo/demo.py --image <img_path> --mask <mask_path> --method all --radius 5
 ```
 
 Jika dosen meminta mengubah **1 parameter** (misalnya `radius` atau `method` atau `max-side`):
 ```bash
 # Ubah inpaintRadius pada Telea & Navier-Stokes (misal dari 5 ke 15):
-python demo.py --image <img_path> --mask <mask_path> --method all --radius 15
+python demo/demo.py --image <img_path> --mask <mask_path> --method all --radius 15
 
 # Jalankan ukuran asli tanpa resize:
-python demo.py --image <img_path> --mask <mask_path> --method all --radius 5 --max-side 0
+python demo/demo.py --image <img_path> --mask <mask_path> --method all --radius 5 --max-side 0
 ```
 Output langsung tersimpan di `results/live_demo/`:
 * `input_masked.png`

@@ -40,16 +40,11 @@ python scripts/download_weights.py
 python run_all.py
 ```
 
-### Live Demo (Input Baru dari Dosen)
+### Live Demo & Video Demo (Folder `demo/`)
+Semua file demo dikumpulkan di folder `demo/`:
+* **Web UI Upload Foto & Mask:** `python demo/demo_web.py` (lalu buka `http://127.0.0.1:7860`)
+* **Notebook Interaktif:** buka `demo/demo_workflow.ipynb` dengan kernel `.venv`
+* **CLI Live Demo (Slide 19):**
 ```bash
-python demo.py --image path/ke/citra.jpg --mask path/ke/mask.png --method all --radius 5
+python demo/demo.py --image path/ke/citra.jpg --mask path/ke/mask.png --method all --radius 5
 ```
-
-### Workflow Interaktif (Jupyter Notebook untuk Demo Visual)
-Buka `demo_workflow.ipynb` di VS Code / Jupyter menggunakan kernel `.venv` untuk menjalankan alur *input → proses → output* secara bertahap dengan widget upload foto dan pratinjau visual *inline*.
-
-### Web UI Lokal (Upload Foto & Mask dari Browser)
-```bash
-python demo_web.py
-```
-Lalu buka `http://127.0.0.1:7860` untuk mengunggah foto baru, memilih/mengunggah mask, mengubah slider `inpaintRadius`, dan melihat perbandingan hasil secara ringkas.

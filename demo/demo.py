@@ -1,10 +1,11 @@
 """Live-demo CLI for unseen image + mask input (Slide 19 assessment).
 
 Contoh pemakaian:
-    python demo.py --image path/citra.jpg --mask path/mask.png --method all --radius 5
+    python demo/demo.py --image path/citra.jpg --mask path/mask.png --method all --radius 5
 """
 
 import argparse
+import sys
 import time
 from pathlib import Path
 from typing import Dict
@@ -14,6 +15,10 @@ from PIL import Image, ImageOps
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 
 from src.inpainting import LamaInpainter, inpaint_ns, inpaint_telea
 from src.metrics import InpaintingEvaluator
@@ -70,7 +75,7 @@ def main() -> None:
     parser.add_argument(
         "--weights",
         type=Path,
-        default=Path("weights/big-lama.pt"),
+        default=ROOT_DIR / "weights/big-lama.pt",
         help="Path bobot TorchScript LaMa",
     )
     parser.add_argument(
@@ -81,7 +86,7 @@ def main() -> None:
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("results/live_demo"),
+        default=ROOT_DIR / "results/live_demo",
         help="Folder output hasil live demo",
     )
     args = parser.parse_args()
