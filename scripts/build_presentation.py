@@ -193,7 +193,7 @@ def build() -> None:
     add_bullets(
         s4.placeholders[1],
         [
-            ("Intuisi Awal Mahasiswa:", "LaMa diprediksi unggul karena berbasis deep learning yang mempelajari konteks untuk menebak area hilang, sedangkan Telea & Navier–Stokes bekerja secara matematis lokal tanpa AI seperti pelukis yang menyapu warna dari tepi."),
+            ("Intuisi Awal Mahasiswa:", "Menurut saya, LaMa akan paling baik karena memakai deep learning yang mampu mempelajari pola untuk memprediksi bagian gambar yang hilang (seperti konsep prediksi citra di mata kuliah deep learning sebelumnya), sedangkan Telea & NS hanya memakai hitungan matematis klasik tanpa AI—bekerja layaknya pelukis lokal yang meratakan warna dari tepi."),
             ("Mask Kecil vs. Besar:", "Pada mask 10% di latar seragam selisihnya tipis, namun pada mask 25%–40% yang memotong garis/pola berulang, Telea & NS akan nge-blur dan membentuk artefak silang sementara LaMa tetap koheren."),
             ("Kecepatan Proses:", "Telea dan Navier–Stokes jauh lebih cepat (orde milidetik di CPU) dibanding inferensi jaringan saraf LaMa."),
             ("Prediksi Kasus Sulit & Ablation:", "Teks spesifik (kalender/laptop) berisiko gagal/halusinasi; memperbesar inpaintRadius memperhalus warna tetapi berisiko over-smoothing."),
@@ -334,9 +334,9 @@ def build() -> None:
     s10.placeholders[1].text_frame.paragraphs[0].alignment = PP_ALIGN.CENTER
     set_text(
         s10.placeholders[2],
-        "• LaMa (deep learning) diprediksi unggul di kualitas karena paham konteks global.\n"
-        "• Telea & NS (matematis klasik tanpa AI) bekerja lokal seperti pelukis: cepat, tapi nge-blur di mask 25%–40%.",
-        size_pt=11,
+        "• LaMa (deep learning): diprediksi paling unggul karena bisa mempelajari konteks untuk memprediksi bagian gambar yang hilang (seperti konsep prediksi citra pada mata kuliah deep learning sebelumnya).\n"
+        "• Telea & NS (klasik): hanya hitungan matematis tanpa AI, bekerja seperti pelukis lokal yang meratakan warna dari tepi (cepat, namun rentan blur di mask besar).",
+        size_pt=10.5,
         color=WHITE,
     )
     set_text(s10.placeholders[3], "Hasil & Perbandingan", size_pt=13, bold=True, color=NAVY)
