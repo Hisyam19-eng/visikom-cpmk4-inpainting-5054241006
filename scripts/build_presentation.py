@@ -329,24 +329,24 @@ def build() -> None:
 
     # --- Slide 10: Hipotesis vs. Hasil (ISI MANDIRI — sesuai Slide 16) ---
     s10 = prs.slides.add_slide(L_COMPARE)
-    set_text(s10.placeholders[0], "Hipotesis vs. Hasil Eksperimen", size_pt=20, bold=True, color=NAVY)
-    set_text(s10.placeholders[1], "Hipotesis Awal (Commit 82365f1)", size_pt=12, bold=True, color=NAVY)
+    set_text(s10.placeholders[0], "Hipotesis vs. Hasil Eksperimen", size_pt=22, bold=True, color=NAVY)
+    set_text(s10.placeholders[1], "Hipotesis Awal", size_pt=13, bold=True, color=NAVY)
+    s10.placeholders[1].text_frame.paragraphs[0].alignment = PP_ALIGN.CENTER
     set_text(
         s10.placeholders[2],
-        "• LaMa unggul di kualitas & struktur (mask 25%–40%).\n"
-        "• Telea & NS jauh lebih cepat, tapi nge-blur di mask besar.\n"
-        "• Teks & objek tertutup penuh berisiko gagal.",
+        "• LaMa (deep learning) diprediksi unggul di kualitas karena paham konteks global.\n"
+        "• Telea & NS (matematis klasik tanpa AI) bekerja lokal seperti pelukis: cepat, tapi nge-blur di mask 25%–40%.",
         size_pt=11,
+        color=WHITE,
     )
-    set_text(s10.placeholders[3], "Perbandingan Hasil (Diisi Mandiri)", size_pt=12, bold=True, color=AMBER_BORDER)
+    set_text(s10.placeholders[3], "Hasil & Perbandingan", size_pt=13, bold=True, color=NAVY)
+    s10.placeholders[3].text_frame.paragraphs[0].alignment = PP_ALIGN.CENTER
     set_text(
         s10.placeholders[4],
-        "[ISI MANDIRI — Tanpa AI sesuai Slide 16]\n"
-        "Bandingkan dengan data:\n"
-        "• Rata-rata LaMa 17.36 dB / LPIPS 0.397 (97,1% suara) vs. Telea 14.35 dB / 0.033s & NS 14.52 dB / 0.041s.\n"
-        "• Jelaskan di mana prediksi benar/meleset.",
+        "• Data: LaMa 17.36 dB / LPIPS 0.397 (97,1% suara) vs. Telea 14.35 dB (0.033s) & NS 14.52 dB (0.041s).\n"
+        "• [ISI SENDIRI — Tanpa AI sesuai Slide 16: Jelaskan dengan bahasamu apakah hipotesis terbukti, trade-off kecepatan, dan di mana prediksi meleset]",
         size_pt=10.5,
-        color=DARK,
+        color=WHITE,
     )
 
     # --- Slide 11: Kasus Gagal 1 & 2 (Gambar + Placeholder Mandiri) ---
