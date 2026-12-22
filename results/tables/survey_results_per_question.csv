@@ -1,0 +1,9 @@
+question,scene_id,mask_ratio_pct,telea_votes,ns_votes,lama_votes,total_respondents
+Soal 1,01_kursi_berlubang,25,0,1,12,13
+Soal 2,02_lantai_vinyl,25,0,1,12,13
+Soal 3,03_dinding_lukisan,40,0,0,13,13
+Soal 4,06_gitar_akustik,25,0,0,13,13
+Soal 5,07_bola_keramik,25,0,0,13,13
+Soal 6,08_keyboard_musik,40,0,1,12,13
+Soal 7,09_kalender_dinding,25,0,0,13,13
+Soal 8,10_bangku_kayu,40,0,0,13,13
