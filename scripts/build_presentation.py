@@ -210,8 +210,8 @@ def build() -> None:
             ("Kecepatan Proses:", "Telea dan Navier–Stokes jauh lebih cepat (orde milidetik di CPU) dibanding inferensi jaringan saraf LaMa."),
             ("Prediksi Kasus Sulit & Ablation:", "Teks spesifik (kalender/laptop) berisiko gagal/halusinasi; memperbesar inpaintRadius memperhalus warna tetapi berisiko over-smoothing."),
         ],
-        size_pt=12.5,
-        space_after=8,
+        size_pt=11.0,
+        space_after=5,
     )
 
     # --- Slide 5: Metode (Teori & Perbandingan Arsitektur) ---
@@ -311,7 +311,7 @@ def build() -> None:
     # --- Slide 9: Ablation Study ---
     s9 = prs.slides.add_slide(L_TITLE_ONLY)
     set_text(s9.placeholders[0], "Ablation Study: Pengaruh inpaintRadius (Mask 25%)", size_pt=19, bold=True, color=NAVY)
-    s9.shapes.add_picture("results/figures/ablation_radius.png", Inches(1.05), Inches(1.48), width=Inches(7.90))
+    s9.shapes.add_picture("results/figures/ablation_radius.png", Inches(1.45), Inches(1.45), width=Inches(7.10))
     df_ab = pd.read_csv("results/tables/ablation_radius_summary.csv")
     rows_ns = [
         [int(r["radius"]), f"{r['psnr_mask']:.2f}", f"{r['ssim_mask']:.3f}", f"{r['lpips_mask']:.3f}", f"{r['time_s']*1000:.1f} ms"]
@@ -321,13 +321,13 @@ def build() -> None:
         [int(r["radius"]), f"{r['psnr_mask']:.2f}", f"{r['ssim_mask']:.3f}", f"{r['lpips_mask']:.3f}", f"{r['time_s']*1000:.1f} ms"]
         for _, r in df_ab[df_ab["method"] == "telea"].iterrows()
     ]
-    add_styled_table(s9, 0.45, 3.72, 4.45, 1.32, ["Telea r", "PSNR↑", "SSIM↑", "LPIPS↓", "Waktu"], rows_telea, font_pt=8.0)
-    add_styled_table(s9, 5.10, 3.72, 4.45, 1.32, ["NS r", "PSNR↑", "SSIM↑", "LPIPS↓", "Waktu"], rows_ns, font_pt=8.0)
+    add_styled_table(s9, 0.45, 3.68, 4.45, 1.30, ["Telea r", "PSNR↑", "SSIM↑", "LPIPS↓", "Waktu"], rows_telea, font_pt=8.0)
+    add_styled_table(s9, 5.10, 3.68, 4.45, 1.30, ["NS r", "PSNR↑", "SSIM↑", "LPIPS↓", "Waktu"], rows_ns, font_pt=8.0)
 
     # --- Slide 10: Hipotesis vs. Hasil (ISI MANDIRI — sesuai Slide 16) ---
     s10 = prs.slides.add_slide(L_COMPARE)
     set_text(s10.placeholders[0], "Hipotesis vs. Hasil Eksperimen", size_pt=22, bold=True, color=NAVY)
-    set_text(s10.placeholders[1], "Hipotesis Awal", size_pt=13, bold=True, color=NAVY, align=PP_ALIGN.CENTER)
+    set_text(s10.placeholders[1], "Hipotesis Awal", size_pt=12.5, bold=True, color=NAVY, align=PP_ALIGN.CENTER)
     set_text(
         s10.placeholders[2],
         "• LaMa (deep learning): diprediksi paling unggul karena bisa mempelajari konteks untuk memprediksi bagian gambar yang hilang (seperti konsep prediksi citra pada mata kuliah deep learning sebelumnya).\n"
@@ -336,7 +336,7 @@ def build() -> None:
         color=WHITE,
         align=PP_ALIGN.LEFT,
     )
-    set_text(s10.placeholders[3], "Hasil & Perbandingan", size_pt=13, bold=True, color=NAVY, align=PP_ALIGN.CENTER)
+    set_text(s10.placeholders[3], "Hasil & Analisis", size_pt=12.5, bold=True, color=NAVY, align=PP_ALIGN.CENTER)
     set_text(
         s10.placeholders[4],
         "• Terbukti: LaMa menang drastis di metrik (17.36 dB, LPIPS 0.397) & survei (97,1% / 101 suara) berkat deep learning; Telea (0.033s) & NS (0.041s) cepat, tapi visualnya selalu tertinggal karena matematis klasik.\n"
@@ -352,14 +352,14 @@ def build() -> None:
     s11.shapes.add_picture("results/figures/comparisons/09_kalender_dinding_25pct.png", Inches(0.42), Inches(1.58), width=Inches(5.65))
     s11.shapes.add_picture("results/figures/comparisons/06_gitar_akustik_25pct.png", Inches(0.42), Inches(3.22), width=Inches(5.65))
     add_box(
-        s11, 6.20, 1.58, 3.35, 1.58,
+        s11, 6.20, 1.56, 3.35, 1.60,
         "Kasus 1: 09_kalender_dinding (25%)",
         [
-            "• Gejala: Telea & NS blur silang karena murni hitungan matematis lokal (kalah telak di survei); LaMa menyusun tabel, tapi angka/teksnya acak.",
-            "• Penyebab: Mask 25% terlalu besar menutupi detail angka, ditambah keterbatasan base model pretrained LaMa pada teks/motif spesifik (serupa kasus motif lain yang membaur ke latar).",
-            "• Perbaikan: Perkecil area mask atau pakai model yang lebih peka detail teks/motif.",
+            "• Gejala: Telea & NS blur silang karena hitungan matematis lokal (kalah di survei); LaMa menyusun tabel, tapi angka/teksnya acak.",
+            "• Penyebab: Mask 25% menutup detail angka + batasan base model pretrained LaMa pada teks/motif (membaur ke latar).",
+            "• Perbaikan: Perkecil area mask atau pakai model yang peka detail teks/motif.",
         ],
-        fill=LIGHT_BG, border=NAVY, title_color=NAVY, size_pt=8.3,
+        fill=LIGHT_BG, border=NAVY, title_color=NAVY, size_pt=8.1,
     )
     add_box(
         s11, 6.20, 3.26, 3.35, 1.58,
