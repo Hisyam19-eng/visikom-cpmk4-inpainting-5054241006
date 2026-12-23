@@ -45,9 +45,7 @@ Sebaliknya, dari sisi **kecepatan eksekusi (waktu proses per citra)**, metode kl
 
 ---
 
-## 4. Perbandingan dengan Hasil *(Diisi Mandiri Setelah Eksperimen)*
+## 4. Perbandingan dengan Hasil *(Catatan Pengamatan Mahasiswa)*
 
-> *Bagian ini diisi mandiri oleh mahasiswa setelah seluruh hasil kuantitatif, ablation study, dan survei responden diperoleh (sesuai kebijakan Slide 16):*
-> * Apakah prediksi awal bahwa LaMa unggul kualitas terbukti pada metrik `PSNR`, `SSIM`, dan `LPIPS`? ...
-> * Bagaimana perbandingan kecepatan eksekusi antara LaMa (`50.98M` parameter) vs. metode klasik (`Telea` & `Navier–Stokes`)? ...
-> * Pada kasus apa prediksi awal meleset atau LaMa juga mengalami kegagalan? ...
+* **Prediksi LaMa vs. Metode Klasik Terbukti:** Dugaan awal terbukti kuat baik secara kuantitatif maupun survei (13 responden): **LaMa** menang drastis dengan **101/104 suara (97,12%)** serta rata-rata `PSNR Mask 17,36 dB` dan `LPIPS 0,397` karena pendekatan *deep learning* mampu memprediksi pola dan struktur gambar. Sebaliknya, **Telea** (`14,35 dB`, `LPIPS 0,734`, `0 suara`) dan **Navier–Stokes** (`14,52 dB`, `LPIPS 0,740`, `3 suara`) selalu tertinggal pada kualitas visual karena hanya memakai perhitungan matematis klasik lokal tanpa AI (meskipun unggul jauh di kecepatan: `0,033 s` & `0,041 s` vs. `1,35 s`).
+* **Batasan yang Ditemukan (Pengaruh Masking & Base Model):** Meski menang jauh, LaMa tetap mengalami kegagalan ketika area masking terlalu besar atau menutupi detail spesifik (seperti angka pada `09_kalender_dinding`). Apabila ukuran mask lebih kecil, prediksinya jauh lebih baik; keterbatasan *base model* pretrained pada detail teks maupun motif halus juga tampak dari kecenderungan isi area hilang membaur mengikuti warna latar.

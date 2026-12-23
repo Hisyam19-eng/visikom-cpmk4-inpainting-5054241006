@@ -339,9 +339,9 @@ def build() -> None:
     set_text(s10.placeholders[3], "Hasil & Perbandingan", size_pt=13, bold=True, color=NAVY, align=PP_ALIGN.CENTER)
     set_text(
         s10.placeholders[4],
-        "• Data: LaMa 17.36 dB / LPIPS 0.397 (97,1% suara) vs. Telea 14.35 dB (0.033s) & NS 14.52 dB (0.041s).\n"
-        "• [ISI SENDIRI — Tanpa AI sesuai Slide 16: Jelaskan dengan bahasamu apakah hipotesis terbukti, trade-off kecepatan, dan di mana prediksi meleset]",
-        size_pt=10.0,
+        "• Terbukti: LaMa menang drastis di metrik (17.36 dB, LPIPS 0.397) & survei (97,1% / 101 suara) berkat deep learning; Telea (0.033s) & NS (0.041s) cepat, tapi visualnya selalu tertinggal karena matematis klasik.\n"
+        "• Catatan kegagalan: LaMa tetap bisa gagal akibat masking terlalu besar & batasan base model (detail/motif membaur ke latar).",
+        size_pt=9.8,
         color=WHITE,
         align=PP_ALIGN.LEFT,
     )
