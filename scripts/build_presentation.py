@@ -29,11 +29,16 @@ def remove_existing_slides(prs: Presentation) -> None:
         xml_slides.remove(sld_id)
 
 
-def set_text(shape, text: str, size_pt: int = 14, bold: bool = False, color: RGBColor = DARK) -> None:
+def set_text(
+    shape, text: str, size_pt: int = 14, bold: bool = False,
+    color: RGBColor = DARK, align=None,
+) -> None:
     tf = shape.text_frame
     tf.clear()
     tf.word_wrap = True
     p = tf.paragraphs[0]
+    if align is not None:
+        p.alignment = align
     run = p.add_run()
     run.text = text
     run.font.size = Pt(size_pt)
@@ -96,9 +101,15 @@ def add_box(slide, left, top, width, height, title: str, lines: list, fill: RGBC
         r.font.color.rgb = DARK
 
 
-def add_styled_table(slide, left, top, width, height, headers: list, rows: list, font_pt: int = 10) -> None:
+def add_styled_table(
+    slide, left, top, width, height, headers: list, rows: list,
+    font_pt: int = 10, col_widths: list = None,
+) -> None:
     shape = slide.shapes.add_table(len(rows) + 1, len(headers), Inches(left), Inches(top), Inches(width), Inches(height))
     tbl = shape.table
+    if col_widths is not None:
+        for j, cw in enumerate(col_widths):
+            tbl.columns[j].width = Inches(cw)
     for j, h in enumerate(headers):
         cell = tbl.cell(0, j)
         cell.fill.solid()
@@ -140,7 +151,7 @@ def build() -> None:
     # --- Slide 1: Judul Presentasi ---
     s1 = prs.slides.add_slide(L_COVER)
     set_text(s1.placeholders[0], "Image Inpainting pada Citra Personal", size_pt=30, bold=True, color=NAVY)
-    set_text(s1.placeholders[1], "Track I: Telea vs. Navier–Stokes vs. LaMa", size_pt=16, bold=False, color=BLUE)
+    set_text(s1.placeholders[1], "Track I: Image Inpainting (Telea vs. NS vs. LaMa)", size_pt=13, bold=False, color=NAVY, align=PP_ALIGN.CENTER)
     set_text(s1.placeholders[2], "Muhammad Hisyam Al Arby · NRP 5054241006", size_pt=12, bold=True, color=DARK)
     set_text(s1.placeholders[3], "EA234503 Visi Komputer · Teknik Informatika ITS", size_pt=11, bold=False, color=MUTED)
 
@@ -148,7 +159,7 @@ def build() -> None:
     s2 = prs.slides.add_slide(L_TITLE_ONLY)
     set_text(s2.placeholders[0], "Penugasan Berbasis 3 Digit Terakhir NRP (5054241006)", size_pt=20, bold=True, color=NAVY)
     add_styled_table(
-        s2, 0.55, 1.75, 8.9, 2.2,
+        s2, 0.55, 1.56, 8.9, 2.05,
         ["Komponen", "Nilai NRP", "Aturan", "Penugasan Wajib"],
         [
             ["Track Utama", "D1 = 6 (Genap)", "D1 genap → Track I", "Image Inpainting: Telea (klasik) + LaMa (deep learning)"],
@@ -156,24 +167,25 @@ def build() -> None:
             ["Variasi Eksperimen", "D3 = 0", "0 mod 3 = 0", "Mask persegi dengan rasio luas 10%, 25%, dan 40%"],
             ["Dataset Personal", "10 + 10 Foto", "EXIF utuh + Frame NRP", "Apple iPhone 13 (4032×3024, 11 tag EXIF utuh)"],
         ],
-        font_pt=11,
+        font_pt=9.5,
+        col_widths=[1.8, 1.5, 1.9, 3.7],
     )
     add_box(
-        s2, 0.55, 4.15, 8.9, 0.95,
+        s2, 0.55, 3.96, 8.9, 0.96,
         "Fokus Evaluasi Track I",
         [
             "• Kuantitatif: PSNR, SSIM, dan LPIPS pada wilayah mask & seluruh citra + waktu proses per citra.",
             "• Kualitatif & Reproducibility: grid perbandingan, zoom batas mask, survei blind-test ≥ 5 responden, ablation, serta 1 perintah python run_all.py.",
         ],
-        size_pt=10.5,
+        size_pt=9.5,
     )
 
     # --- Slide 3: Data Personal (Kolase 10 Foto + Frame NRP) ---
     s3 = prs.slides.add_slide(L_TITLE_ONLY)
     set_text(s3.placeholders[0], "Data Personal: Kolase 10 Foto + 10 Frame NRP", size_pt=20, bold=True, color=NAVY)
-    s3.shapes.add_picture("results/figures/dataset_collage_10_pairs.png", Inches(0.45), Inches(1.62), width=Inches(5.85))
+    s3.shapes.add_picture("results/figures/dataset_collage_10_pairs.png", Inches(0.48), Inches(1.55), width=Inches(5.35))
     add_box(
-        s3, 6.45, 1.65, 3.1, 3.45,
+        s3, 6.05, 1.58, 3.5, 3.35,
         "Verifikasi Data (data/raw/)",
         [
             "• 20 file .JPG asli (iPhone 13), 11 tag EXIF utuh (4032×3024 px).",
@@ -251,8 +263,8 @@ def build() -> None:
             ("4. Metrik Kuantitatif:", "PSNR, SSIM, dan LPIPS (AlexNet) dihitung pada wilayah mask maupun seluruh citra terhadap foto asli sebelum di-mask, plus waktu proses (detik)."),
             ("5. Evaluasi Kualitatif & Ablation:", "Grid perbandingan, zoom batas mask, survei blind-test 8 soal teracak (13 responden), dan ablation inpaintRadius ∈ {1, 3, 7, 15, 25}."),
         ],
-        size_pt=12.5,
-        space_after=8,
+        size_pt=11.0,
+        space_after=5,
     )
 
     # --- Slide 7: Hasil Kuantitatif ---
@@ -271,12 +283,13 @@ def build() -> None:
             f"{r['time_s']:.3f}s",
         ])
     add_styled_table(
-        s7, 0.42, 1.65, 4.75, 3.25,
-        ["Metode", "Mask", "PSNR(M)↑", "SSIM(M)↑", "LPIPS(M)↓", "Waktu"],
+        s7, 0.40, 1.55, 4.95, 2.95,
+        ["Metode", "Mask", "PSNR↑", "SSIM↑", "LPIPS↓", "Waktu"],
         rows_s7,
-        font_pt=9.5,
+        font_pt=8.5,
+        col_widths=[1.25, 0.60, 0.78, 0.78, 0.78, 0.76],
     )
-    s7.shapes.add_picture("results/figures/metrics_vs_mask_ratio.png", Inches(5.28), Inches(1.85), width=Inches(4.35))
+    s7.shapes.add_picture("results/figures/metrics_vs_mask_ratio.png", Inches(5.45), Inches(1.85), width=Inches(4.20))
 
     # --- Slide 8: Hasil Kualitatif & Survei Responden ---
     s8 = prs.slides.add_slide(L_TITLE_ONLY)
@@ -298,24 +311,8 @@ def build() -> None:
     # --- Slide 9: Ablation Study ---
     s9 = prs.slides.add_slide(L_TITLE_ONLY)
     set_text(s9.placeholders[0], "Ablation Study: Pengaruh inpaintRadius (Mask 25%)", size_pt=19, bold=True, color=NAVY)
-    s9.shapes.add_picture("results/figures/ablation_radius.png", Inches(0.45), Inches(1.58), width=Inches(9.1))
+    s9.shapes.add_picture("results/figures/ablation_radius.png", Inches(1.05), Inches(1.48), width=Inches(7.90))
     df_ab = pd.read_csv("results/tables/ablation_radius_summary.csv")
-    rows_ab = [
-        [label_m[r["method"]], int(r["radius"]), f"{r['psnr_mask']:.2f}", f"{r['ssim_mask']:.3f}", f"{r['lpips_mask']:.3f}", f"{r['time_s']*1000:.1f} ms"]
-        for _, r in df_ab.iterrows()
-    ]
-    add_styled_table(
-        s9, 0.45, 3.55, 9.1, 1.55,
-        ["Metode", "Radius (px)", "PSNR Mask ↑", "SSIM Mask ↑", "LPIPS Mask ↓", "Waktu/Citra"],
-        rows_ab[:5],  # Navier-Stokes rows (compact view; or show selected comparison)
-        font_pt=8.5,
-    )
-    # Wait: let's show both Telea and NS cleanly for radii 1, 7, 25 or all 10 compactly? Let's show 6 key rows (1, 7, 25 for both) or put all 10 in 2 side-by-side mini tables!
-    # Actually let's replace that single table with 2 side-by-side tables (Telea vs NS) so ALL 5 values for BOTH methods are visible!
-
-    # Remove the single table we just added and replace with 2 side-by-side tables
-    sp = s9.shapes[-1]._element
-    sp.getparent().remove(sp)
     rows_ns = [
         [int(r["radius"]), f"{r['psnr_mask']:.2f}", f"{r['ssim_mask']:.3f}", f"{r['lpips_mask']:.3f}", f"{r['time_s']*1000:.1f} ms"]
         for _, r in df_ab[df_ab["method"] == "ns"].iterrows()
@@ -324,29 +321,29 @@ def build() -> None:
         [int(r["radius"]), f"{r['psnr_mask']:.2f}", f"{r['ssim_mask']:.3f}", f"{r['lpips_mask']:.3f}", f"{r['time_s']*1000:.1f} ms"]
         for _, r in df_ab[df_ab["method"] == "telea"].iterrows()
     ]
-    add_styled_table(s9, 0.45, 3.58, 4.45, 1.52, ["Telea r", "PSNR↑", "SSIM↑", "LPIPS↓", "Waktu"], rows_telea, font_pt=8.5)
-    add_styled_table(s9, 5.10, 3.58, 4.45, 1.52, ["NS r", "PSNR↑", "SSIM↑", "LPIPS↓", "Waktu"], rows_ns, font_pt=8.5)
+    add_styled_table(s9, 0.45, 3.72, 4.45, 1.32, ["Telea r", "PSNR↑", "SSIM↑", "LPIPS↓", "Waktu"], rows_telea, font_pt=8.0)
+    add_styled_table(s9, 5.10, 3.72, 4.45, 1.32, ["NS r", "PSNR↑", "SSIM↑", "LPIPS↓", "Waktu"], rows_ns, font_pt=8.0)
 
     # --- Slide 10: Hipotesis vs. Hasil (ISI MANDIRI — sesuai Slide 16) ---
     s10 = prs.slides.add_slide(L_COMPARE)
     set_text(s10.placeholders[0], "Hipotesis vs. Hasil Eksperimen", size_pt=22, bold=True, color=NAVY)
-    set_text(s10.placeholders[1], "Hipotesis Awal", size_pt=13, bold=True, color=NAVY)
-    s10.placeholders[1].text_frame.paragraphs[0].alignment = PP_ALIGN.CENTER
+    set_text(s10.placeholders[1], "Hipotesis Awal", size_pt=13, bold=True, color=NAVY, align=PP_ALIGN.CENTER)
     set_text(
         s10.placeholders[2],
         "• LaMa (deep learning): diprediksi paling unggul karena bisa mempelajari konteks untuk memprediksi bagian gambar yang hilang (seperti konsep prediksi citra pada mata kuliah deep learning sebelumnya).\n"
         "• Telea & NS (klasik): hanya hitungan matematis tanpa AI, bekerja seperti pelukis lokal yang meratakan warna dari tepi (cepat, namun rentan blur di mask besar).",
-        size_pt=10.5,
+        size_pt=10.0,
         color=WHITE,
+        align=PP_ALIGN.LEFT,
     )
-    set_text(s10.placeholders[3], "Hasil & Perbandingan", size_pt=13, bold=True, color=NAVY)
-    s10.placeholders[3].text_frame.paragraphs[0].alignment = PP_ALIGN.CENTER
+    set_text(s10.placeholders[3], "Hasil & Perbandingan", size_pt=13, bold=True, color=NAVY, align=PP_ALIGN.CENTER)
     set_text(
         s10.placeholders[4],
         "• Data: LaMa 17.36 dB / LPIPS 0.397 (97,1% suara) vs. Telea 14.35 dB (0.033s) & NS 14.52 dB (0.041s).\n"
         "• [ISI SENDIRI — Tanpa AI sesuai Slide 16: Jelaskan dengan bahasamu apakah hipotesis terbukti, trade-off kecepatan, dan di mana prediksi meleset]",
-        size_pt=10.5,
+        size_pt=10.0,
         color=WHITE,
+        align=PP_ALIGN.LEFT,
     )
 
     # --- Slide 11: Kasus Gagal 1 & 2 (Gambar + Placeholder Mandiri) ---
