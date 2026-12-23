@@ -27,3 +27,8 @@
 * **Apa yang dicoba:** Mengumpulkan jawaban survei blind-test dari Google Form, mencocokkan suara ke kunci acak `results/survey/survey_answer_key.csv`, serta menyiapkan grafik `results/figures/survey_results.png` dan kolase 10 pasang foto `results/figures/dataset_collage_10_pairs.png` untuk slide presentasi.
 * **Hasil singkat:** Terkumpul **13 responden** (total 104 suara pada 8 soal). Hasil rekap: **LaMa = 101 suara (97,12%)**, **Navier–Stokes = 3 suara (2,88%)**, **Telea = 0 suara (0,00%)**.
 * **Keputusan berikutnya:** Melengkapi penulisan mandiri Perbandingan Hipotesis vs. Hasil & ≥ 3 Kasus Gagal, membuat video demo (≤ 8 menit), dan menyusun slide `IF_PPT_Template_1` (.pptx dan .pdf) sebelum tenggat 23 Des 2026.
+
+### 2026-12-23 — Uji Web UI pada Citra Baru, Finalisasi Slide Presentasi, & Persiapan Pengumpulan
+* **Apa yang dicoba:** Menguji `demo/demo_web.py` pada citra baru di luar dataset (`radius=21 px`, mask 10%) untuk memverifikasi dampak parameter `inpaintRadius`, menyusun dan merapikan 14 slide `Presentasi_CPMK4_5054241006.pptx` dari `Template Slide TC.pptx`, serta memasukkan pengamatan mahasiswa pada perbandingan hasil (Slide 10) dan kasus gagal (Slide 11–12).
+* **Hasil singkat:** Seluruh 14 slide presentasi sudah lengkap dan bersih tanpa tumpang tindih; kode dan artefak siap untuk ekspor PDF, rekaman video demo (≤ 8 menit), dan pengumpulan di myITS Classroom.
+* **Keputusan berikutnya:** Ekspor `.pptx` ke `.pdf` melalui Microsoft PowerPoint, rekam video demo, dan unggah seluruh berkas ke myITS Classroom sebelum pukul 23.59 WIB.

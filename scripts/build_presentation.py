@@ -362,28 +362,40 @@ def build() -> None:
         fill=LIGHT_BG, border=NAVY, title_color=NAVY, size_pt=8.3,
     )
     add_box(
-        s11, 6.20, 3.28, 3.35, 1.55,
+        s11, 6.20, 3.26, 3.35, 1.58,
         "Kasus 2: 06_gitar_akustik (25%)",
-        ["[ISI MANDIRI — Tanpa AI]", "Tuliskan gejala gagal pada bodi/soundhole gitar, penyebab teori, dan usulan perbaikan."],
-        fill=AMBER_BG, border=AMBER_BORDER, title_color=AMBER_BORDER, size_pt=9.5,
+        [
+            "• Gejala: Telea & NS putus membentuk blur silang (L2); pada LaMa, lubang suara gitar hilang dan bentuk bodi menyempit/berubah.",
+            "• Penyebab: Faktor utama ukuran masking 25% terlalu besar menutupi ciri utama tengah gitar, sehingga base model kekurangan konteks untuk memprediksi struktur asli.",
+            "• Perbaikan: Gunakan mask lebih kecil atau penuntun struktur/tepi.",
+        ],
+        fill=LIGHT_BG, border=NAVY, title_color=NAVY, size_pt=8.3,
     )
 
-    # --- Slide 12: Kasus Gagal 3 & 4 (Gambar + Placeholder Mandiri) ---
+    # --- Slide 12: Kasus Gagal 3 & 4 ---
     s12 = prs.slides.add_slide(L_TITLE_ONLY)
     set_text(s12.placeholders[0], "Kasus Gagal 3 & 4: Keyboard (40%) & Kursi Berlubang (25%)", size_pt=18.5, bold=True, color=NAVY)
     s12.shapes.add_picture("results/figures/comparisons/08_keyboard_musik_40pct.png", Inches(0.42), Inches(1.58), width=Inches(5.65))
     s12.shapes.add_picture("results/figures/comparisons/01_kursi_berlubang_25pct.png", Inches(0.42), Inches(3.22), width=Inches(5.65))
     add_box(
-        s12, 6.20, 1.60, 3.35, 1.55,
+        s12, 6.20, 1.58, 3.35, 1.58,
         "Kasus 3: 08_keyboard_musik (40%)",
-        ["[ISI MANDIRI — Tanpa AI]", "Tuliskan gejala distorsi/blur pada mask 40%, penyebab teori, dan usulan perbaikan."],
-        fill=AMBER_BG, border=AMBER_BORDER, title_color=AMBER_BORDER, size_pt=9.5,
+        [
+            "• Gejala: Telea & NS blur silang gelap-terang; LaMa menghasilkan permukaan abu-abu miring kabur (ghosting) pada tuts & bodi.",
+            "• Penyebab: Mask 40% terlalu besar memakan hampir seluruh objek keyboard dan laptop, sehingga konteks lokal/global tidak cukup untuk merekonstruksi detail tuts.",
+            "• Perbaikan: Batasi rasio mask atau gunakan model generatif berpanduan konteks lebih kuat.",
+        ],
+        fill=LIGHT_BG, border=NAVY, title_color=NAVY, size_pt=8.3,
     )
     add_box(
-        s12, 6.20, 3.28, 3.35, 1.55,
+        s12, 6.20, 3.26, 3.35, 1.58,
         "Kasus 4 (Tambahan): 01_kursi_berlubang",
-        ["[ISI MANDIRI — Tanpa AI]", "Tuliskan mengapa lubang kecil tidak tereplikasi, penyebab teori, dan usulan perbaikan."],
-        fill=AMBER_BG, border=AMBER_BORDER, title_color=AMBER_BORDER, size_pt=9.5,
+        [
+            "• Gejala: Telea & NS blur X; LaMa menghasilkan dudukan kursi mulus namun lubang kecil di tengah menghilang/membaur ke latar.",
+            "• Penyebab: Mask 25% menutup mayoritas area berlubang dan keterbatasan base model pretrained untuk menjaga motif berulang berfrekuensi tinggi.",
+            "• Perbaikan: Perkecil mask atau tambahkan mekanisme attention/tekstur berulang.",
+        ],
+        fill=LIGHT_BG, border=NAVY, title_color=NAVY, size_pt=8.3,
     )
 
     # --- Slide 13: Deklarasi AI ---
