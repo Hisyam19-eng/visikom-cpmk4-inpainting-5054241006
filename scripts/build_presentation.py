@@ -352,10 +352,14 @@ def build() -> None:
     s11.shapes.add_picture("results/figures/comparisons/09_kalender_dinding_25pct.png", Inches(0.42), Inches(1.58), width=Inches(5.65))
     s11.shapes.add_picture("results/figures/comparisons/06_gitar_akustik_25pct.png", Inches(0.42), Inches(3.22), width=Inches(5.65))
     add_box(
-        s11, 6.20, 1.60, 3.35, 1.55,
+        s11, 6.20, 1.58, 3.35, 1.58,
         "Kasus 1: 09_kalender_dinding (25%)",
-        ["[ISI MANDIRI — Tanpa AI]", "Tuliskan gejala gagal (Telea/NS vs LaMa), penyebab secara teori, dan usulan perbaikan."],
-        fill=AMBER_BG, border=AMBER_BORDER, title_color=AMBER_BORDER, size_pt=9.5,
+        [
+            "• Gejala: Telea & NS blur silang karena murni hitungan matematis lokal (kalah telak di survei); LaMa menyusun tabel, tapi angka/teksnya acak.",
+            "• Penyebab: Mask 25% terlalu besar menutupi detail angka, ditambah keterbatasan base model pretrained LaMa pada teks/motif spesifik (serupa kasus motif lain yang membaur ke latar).",
+            "• Perbaikan: Perkecil area mask atau pakai model yang lebih peka detail teks/motif.",
+        ],
+        fill=LIGHT_BG, border=NAVY, title_color=NAVY, size_pt=8.3,
     )
     add_box(
         s11, 6.20, 3.28, 3.35, 1.55,
